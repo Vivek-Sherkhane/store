@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Store
+
+A product listing app built with Next.js. Browse products fetched from [DummyJSON](https://dummyjson.com) and add them to a cart that persists across page reloads.
+
+## Features
+
+- Product listing with grid layout
+- Product detail page
+- Add/remove items from cart
+- Cart persists via localStorage
+
+## Requirements
+
+- Node.js 18+
+- npm, yarn, or pnpm
 
 ## Getting Started
 
-First, run the development server:
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Vivek-Sherkhane/store.git
+cd store
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Run the development server**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Approach & Design Choices
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**File-based routing** — Next.js App Router was used so each page is just a file. `/app/page.tsx` is the product listing and `/app/products/[id]/page.tsx` is the dynamic product detail page. No router config needed.
 
-## Learn More
+**React Context for cart state** — The cart lives in a single `CartContext` that wraps the entire app via `layout.tsx`. This means any page or component can read or update the cart without prop drilling.
 
-To learn more about Next.js, take a look at the following resources:
+**Cart persistence with localStorage** — Cart state is saved to `localStorage` on every change and restored after hydration. To avoid a hydration mismatch (server renders empty cart, client has saved items), the cart always starts as `[]` and loads from localStorage only after the component mounts on the client.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Shared layout for the header** — The navbar and cart sidebar are placed in `layout.tsx` via a `Header` component so they appear on every page without repeating code.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**DummyJSON as the data source** — No backend needed. Products are fetched directly from `https://dummyjson.com/products` on the client side, keeping the setup simple.
 
-## Deploy on Vercel
+## Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js 16](https://nextjs.org)
+- [React 19](https://react.dev)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [TypeScript](https://www.typescriptlang.org)
+- [DummyJSON API](https://dummyjson.com)
